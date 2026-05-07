@@ -1,0 +1,125 @@
+This XML file does not appear to have any style information associated with it. The document tree is shown below.
+        <!--
+            PandaTech Automation - TestNG Suite
+            ====================================
+            Module 1 : Login (auth)
+            Module 2 : Tao don thu cong (cart/create)
+            Module 3 : Gio hang (cart/shopping)
+
+            Cach chay:
+              - Tat ca:   mvn test
+              - Module 3: mvn test -Dgroups="navigation,display,quantity,delete,checkbox,calculation,business,security"
+              - 1 group:  mvn test -Dgroups="display"
+              - 1 test:   mvn test -Dtest=ShoppingCartTests#TC_CART_001_cartTitleHasCorrectFormat
+         -->
+<suite name="PandaTech Automation Suite" verbose="2" parallel="none">
+    <listeners>
+        <listener class-name="com.pandatech.utils.TestListener"/>
+    </listeners>
+    <!--  ============================================================
+             MODULE 1: DANG NHAP
+             ============================================================  -->
+    <test name="Module 1 - Login Basic">
+        <classes>
+            <class name="com.pandatech.tests.auth.LoginTests"/>
+        </classes>
+    </test>
+    <test name="Module 1 - Login Advanced">
+        <classes>
+            <class name="com.pandatech.tests.auth.LoginAdvancedTests"/>
+        </classes>
+    </test>
+    <!--  ============================================================
+             MODULE 2: TAO DON THU CONG
+             ============================================================  -->
+    <test name="Module 2 - Tao Don Thu Cong">
+        <classes>
+            <class name="com.pandatech.tests.cart.CreateOrderManualTests"/>
+        </classes>
+    </test>
+    <!--  ============================================================
+             MODULE 3: GIO HANG
+             Luu y: @BeforeClass cua ShoppingCartTests se tu dong
+             chay CartDataSetup truoc khi bat dau cac test case.
+             ============================================================  -->
+    <test name="Module 3 - Gio Hang - Navigation">
+        <groups>
+            <run>
+                <include name="navigation"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Hien Thi">
+        <groups>
+            <run>
+                <include name="display"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - So Luong">
+        <groups>
+            <run>
+                <include name="quantity"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Xoa">
+        <groups>
+            <run>
+                <include name="delete"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Checkbox">
+        <groups>
+            <run>
+                <include name="checkbox"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Tinh Tien">
+        <groups>
+            <run>
+                <include name="calculation"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Nghiep Vu">
+        <groups>
+            <run>
+                <include name="business"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+    <test name="Module 3 - Gio Hang - Security">
+        <groups>
+            <run>
+                <include name="security"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.pandatech.tests.cart.ShoppingCartTests"/>
+        </classes>
+    </test>
+</suite>
